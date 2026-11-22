@@ -56,3 +56,26 @@ pelicula('Up', animacion, 96, 8.3).
 pelicula('The Conjuring', terror, 112, 7.5).
 pelicula('Hereditary', terror, 127, 7.9).
 pelicula('Get Out', terror, 104, 7.8).
+
+% ----------------------------------------------------------------------------
+% Filtros simples (Hito 2)
+% Regla: Cabeza :- Cuerpo.  La cabeza se cumple si se cumple el cuerpo.
+% El guion bajo (_) es una variable que no necesitamos usar.
+% ----------------------------------------------------------------------------
+
+% por_genero(?Genero, ?Titulo)
+% Se cumple si existe una pelicula con ese genero.
+por_genero(Genero, Titulo) :-
+    pelicula(Titulo, Genero, _, _).
+
+% por_duracion_max(+DuracionMax, ?Titulo)
+% Se cumple si la duracion de la pelicula es menor o igual que el maximo.
+por_duracion_max(DuracionMax, Titulo) :-
+    pelicula(Titulo, _, Duracion, _),
+    Duracion =< DuracionMax.
+
+% por_valoracion_min(+ValoracionMin, ?Titulo)
+% Se cumple si la valoracion de la pelicula es mayor o igual que el minimo.
+por_valoracion_min(ValoracionMin, Titulo) :-
+    pelicula(Titulo, _, _, Valoracion),
+    Valoracion >= ValoracionMin.
