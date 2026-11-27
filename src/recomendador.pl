@@ -79,3 +79,23 @@ por_duracion_max(DuracionMax, Titulo) :-
 por_valoracion_min(ValoracionMin, Titulo) :-
     pelicula(Titulo, _, _, Valoracion),
     Valoracion >= ValoracionMin.
+
+% ----------------------------------------------------------------------------
+% Recomendador combinado (Hito 3)
+% ----------------------------------------------------------------------------
+
+% recomendar(+Genero, +DuracionMax, +ValoracionMin, ?Titulo)
+% Se cumple si la pelicula satisface los tres criterios a la vez.
+% La coma entre objetivos es una conjuncion: todos deben cumplirse.
+recomendar(Genero, DuracionMax, ValoracionMin, Titulo) :-
+    por_genero(Genero, Titulo),
+    por_duracion_max(DuracionMax, Titulo),
+    por_valoracion_min(ValoracionMin, Titulo).
+
+% recomendar_todas(+Genero, +DuracionMax, +ValoracionMin, -Lista)
+% findall/3 recolecta todas las soluciones de recomendar/4 en una lista.
+% Si no hay soluciones, Lista = [] (no falla).
+recomendar_todas(Genero, DuracionMax, ValoracionMin, Lista) :-
+    findall(Titulo,
+            recomendar(Genero, DuracionMax, ValoracionMin, Titulo),
+            Lista).
