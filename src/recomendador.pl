@@ -1,5 +1,3 @@
-% de momento no contiene reglas ejecutables de recomendación , lo que sis Contiene hechos, y eso es exactamente lo que necesitamos en esta partte 
-
 % Sistema Recomendador de Peliculas
 % Asignatura: Programacion Declarativa
 % Lenguaje: Prolog (SWI-Prolog 11.0.0)
