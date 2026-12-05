@@ -56,6 +56,61 @@ pelicula('Hereditary', terror, 127, 7.9).
 pelicula('Get Out', terror, 104, 7.8).
 
 % ----------------------------------------------------------------------------
+% Informacion adicional del catalogo (ampliacion)
+% Se conserva pelicula/4 y se agregan relaciones independientes:
+%   anio_estreno(Titulo, Anio).
+%   disponible_en(Titulo, Plataforma).
+% Asi una pelicula puede estar en varias plataformas sin duplicar sus datos.
+% ----------------------------------------------------------------------------
+
+% Anio de estreno
+anio_estreno('Gladiator', 2000).
+anio_estreno('The Dark Knight', 2008).
+anio_estreno('Mission: Impossible - Fallout', 2018).
+anio_estreno('The Grand Budapest Hotel', 2014).
+anio_estreno('Superbad', 2007).
+anio_estreno('Groundhog Day', 1993).
+anio_estreno('The Shawshank Redemption', 1994).
+anio_estreno('Forrest Gump', 1994).
+anio_estreno('The Pianist', 2002).
+anio_estreno('Inception', 2010).
+anio_estreno('Interstellar', 2014).
+anio_estreno('The Matrix', 1999).
+anio_estreno('Toy Story', 1995).
+anio_estreno('Spider-Man: Into the Spider-Verse', 2018).
+anio_estreno('Up', 2009).
+anio_estreno('The Conjuring', 2013).
+anio_estreno('Hereditary', 2018).
+anio_estreno('Get Out', 2017).
+
+% Disponibilidad en plataformas
+disponible_en('Gladiator', prime_video).
+disponible_en('The Dark Knight', hbo_max).
+disponible_en('Mission: Impossible - Fallout', prime_video).
+disponible_en('Mission: Impossible - Fallout', hbo_max).
+disponible_en('The Grand Budapest Hotel', netflix).
+disponible_en('Superbad', netflix).
+disponible_en('Groundhog Day', netflix).
+disponible_en('Groundhog Day', prime_video).
+disponible_en('The Shawshank Redemption', netflix).
+disponible_en('Forrest Gump', netflix).
+disponible_en('Forrest Gump', prime_video).
+disponible_en('The Pianist', prime_video).
+disponible_en('Inception', netflix).
+disponible_en('Inception', hbo_max).
+disponible_en('Interstellar', prime_video).
+disponible_en('Interstellar', hbo_max).
+disponible_en('The Matrix', hbo_max).
+disponible_en('Toy Story', disney_plus).
+disponible_en('Spider-Man: Into the Spider-Verse', netflix).
+disponible_en('Up', disney_plus).
+disponible_en('The Conjuring', hbo_max).
+disponible_en('The Conjuring', netflix).
+disponible_en('Hereditary', prime_video).
+disponible_en('Get Out', netflix).
+disponible_en('Get Out', hbo_max).
+
+% ----------------------------------------------------------------------------
 % Filtros simples (Hito 2)
 % Regla: Cabeza :- Cuerpo.  La cabeza se cumple si se cumple el cuerpo.
 % El guion bajo (_) es una variable que no necesitamos usar.
