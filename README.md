@@ -8,7 +8,7 @@
 - **Entorno de desarrollo:** Visual Studio Code.
 - **Modalidad:** Proyecto individual.
 - **Interfaz:** Consola.
-- **Estado:** En planificación y preparación del entorno.
+- **Estado:** MVP implementado y probado; en documentación final y posible ampliación.
 
 ## 2. Descripción del proyecto
 
@@ -32,7 +32,7 @@ Diseñar e implementar un sistema recomendador de películas utilizando los prin
 - Utilizar consultas que permitan recuperar múltiples soluciones.
 - Probar el funcionamiento del sistema y documentar sus resultados.
 
-## 5. Funcionalidades previstas
+## 5. Funcionalidades implementadas
 
 1. Consultar todas las películas disponibles.
 2. Buscar películas por género.
@@ -41,7 +41,7 @@ Diseñar e implementar un sistema recomendador de películas utilizando los prin
 5. Recomendar películas combinando varios criterios.
 6. Mostrar todas las películas que cumplen las condiciones de una consulta.
 
-Las funcionalidades adicionales se evaluarán únicamente si el tiempo disponible lo permite.
+Todas las funcionalidades del MVP están implementadas y verificadas en `docs/pruebas.md`. Las ampliaciones se valorarán con la profesora.
 
 ## 6. Tecnologías y herramientas
 
@@ -52,12 +52,12 @@ Las funcionalidades adicionales se evaluarán únicamente si el tiempo disponibl
 
 ## 7. Organización conceptual
 
-La solución tendrá dos componentes principales:
+La solución tiene dos componentes principales:
 
 - **Base de conocimiento:** contendrá los hechos que describen las películas.
 - **Reglas de recomendación:** contendrán las relaciones lógicas que permitirán consultar y seleccionar películas según los criterios del usuario.
 
-La interacción se realizará inicialmente mediante consultas en la consola de Prolog.
+La interacción se realiza mediante consultas en la consola de Prolog.
 
 ## 8. Contenidos de la asignatura que se aplicarán
 
@@ -143,4 +143,16 @@ También se puede cargar y salir en un solo comando, útil para comprobar que no
 & 'C:\Program Files\swipl\bin\swipl.exe' -g "consult('src/recomendador.pl'), halt."
 ```
 
-Las consultas de ejemplo sobre el catálogo se añadirán en el Hito 1, cuando estén definidos los hechos `pelicula/4`.
+Una vez cargado el programa, se pueden ejecutar estas consultas:
+
+```prolog
+?- pelicula(T, G, D, V).
+?- por_genero(comedia, T).
+?- por_duracion_max(100, T).
+?- por_valoracion_min(8.0, T).
+?- recomendar(accion, 160, 8.0, T).
+?- recomendar_todas(comedia, 120, 8.0, L).
+?- recomendar_todas(terror, 90, 9.0, L).   % devuelve L = [].
+```
+
+Los resultados esperados de cada consulta están documentados en `docs/pruebas.md`.

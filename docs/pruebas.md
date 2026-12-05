@@ -4,7 +4,7 @@
 
 - **SWI-Prolog:** 11.0.0 (x64-win64)
 - **Archivo probado:** `src/recomendador.pl`
-- **Fecha de ejecución:** 2026-12-02
+- **Fecha de ejecución:** 2026-12-04
 - **Comando de carga:**
 
 ```powershell
@@ -16,15 +16,15 @@
 
 | # | Objetivo | Consulta | Resultado esperado | Resultado obtenido | Estado |
 |---|---|---|---|---|---|
-| 1 | Cargar catálogo completo | `aggregate_all(count, pelicula(_,_,_,_), N).` | `N = 18` | `total=18` | OK |
-| 2 | Consultar película concreta | `pelicula('Inception', G, D, V).` | `G=ciencia_ficcion, D=148, V=8.8` | `ciencia_ficcion,148,8.8` | OK |
-| 3 | Filtrar por género | `findall(T, por_genero(accion, T), L).` | 3 películas de acción | `[Gladiator,The Dark Knight,Mission: Impossible - Fallout]` | OK |
-| 4 | Filtrar por duración máxima | `findall(T, por_duracion_max(100, T), L).` | Películas con duración <= 100 | `[The Grand Budapest Hotel,Toy Story,Up]` | OK |
-| 5 | Filtrar por valoración mínima | `findall(T, por_valoracion_min(8.0, T), L).` | Películas con valoración >= 8.0 | 14 películas (lista verificada) | OK |
-| 6 | Recomendación combinada | `findall(T, recomendar(accion,160,8.0,T), L).` | Películas de acción, <=160 min, >=8.0 | `[Gladiator,The Dark Knight,Mission: Impossible - Fallout]` | OK |
-| 7 | Todas las recomendaciones en lista | `recomendar_todas(comedia,120,8.0,L).` | Lista con comedias que cumplen criterios | `[The Grand Budapest Hotel,Groundhog Day]` | OK |
+| 1 | Cargar catálogo completo | `aggregate_all(count, pelicula(_,_,_,_), N).` | `N = 18` | `N = 18` | OK |
+| 2 | Consultar película concreta | `pelicula('Inception', G, D, V).` | `G = ciencia_ficcion, D = 148, V = 8.8` | `G = ciencia_ficcion, D = 148, V = 8.8` | OK |
+| 3 | Filtrar por género | `findall(T, por_genero(accion, T), L).` | 3 películas de acción | `L = ['Gladiator','The Dark Knight','Mission: Impossible - Fallout']` | OK |
+| 4 | Filtrar por duración máxima | `findall(T, por_duracion_max(100, T), L).` | Películas con duración <= 100 | `L = ['The Grand Budapest Hotel','Toy Story','Up']` | OK |
+| 5 | Filtrar por valoración mínima | `findall(T, por_valoracion_min(8.0, T), L).` | 14 películas con valoración >= 8.0 | `N = 14, L = ['Gladiator','The Dark Knight','Mission: Impossible - Fallout','The Grand Budapest Hotel','Groundhog Day','The Shawshank Redemption','Forrest Gump','The Pianist','Inception','Interstellar','The Matrix','Toy Story','Spider-Man: Into the Spider-Verse','Up']` | OK |
+| 6 | Recomendación combinada | `findall(T, recomendar(accion,160,8.0,T), L).` | Películas de acción, <=160 min, >=8.0 | `L = ['Gladiator','The Dark Knight','Mission: Impossible - Fallout']` | OK |
+| 7 | Todas las recomendaciones en lista | `recomendar_todas(comedia,120,8.0,L).` | Lista con comedias que cumplen criterios | `L = ['The Grand Budapest Hotel','Groundhog Day']` | OK |
 | 8 | Sin resultados con `recomendar/4` | `recomendar(terror,90,9.0,T).` | Falla (no hay soluciones) | `false` | OK |
-| 9 | Sin resultados con `recomendar_todas/4` | `recomendar_todas(terror,90,9.0,L).` | Lista vacía | `[]` | OK |
+| 9 | Sin resultados con `recomendar_todas/4` | `recomendar_todas(terror,90,9.0,L).` | Lista vacía | `L = []` | OK |
 
 ## Observaciones
 
