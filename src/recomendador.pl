@@ -18,6 +18,8 @@
 % por_valoracion_min/2  Filtro por valoracion minima         (Hito 2)
 % recomendar/4          Criterios combinados                 (Hito 3)
 % recomendar_todas/4    Todas las soluciones con findall/3   (Hito 3)
+% estrenada_desde/2     Filtro por anio minimo               (Ampliacion)
+% por_plataforma/2      Filtro por plataforma                (Ampliacion)
 % 
 
 % ----------------------------------------------------------------------------
@@ -132,6 +134,21 @@ por_duracion_max(DuracionMax, Titulo) :-
 por_valoracion_min(ValoracionMin, Titulo) :-
     pelicula(Titulo, _, _, Valoracion),
     Valoracion >= ValoracionMin.
+
+% ----------------------------------------------------------------------------
+% Filtros de la ampliacion (anio y plataforma)
+% ----------------------------------------------------------------------------
+
+% estrenada_desde(+AnioMin, ?Titulo)
+% Se cumple si la pelicula se estreno en AnioMin o despues.
+estrenada_desde(AnioMin, Titulo) :-
+    anio_estreno(Titulo, Anio),
+    Anio >= AnioMin.
+
+% por_plataforma(+Plataforma, ?Titulo)
+% Se cumple si la pelicula esta disponible en la plataforma indicada.
+por_plataforma(Plataforma, Titulo) :-
+    disponible_en(Titulo, Plataforma).
 
 % ----------------------------------------------------------------------------
 % Recomendador combinado (Hito 3)
