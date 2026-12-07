@@ -20,6 +20,9 @@
 % recomendar_todas/4    Todas las soluciones con findall/3   (Hito 3)
 % estrenada_desde/2     Filtro por anio minimo               (Ampliacion)
 % por_plataforma/2      Filtro por plataforma                (Ampliacion)
+% pelicula_vista/1      Peliculas ya vistas por el usuario   (Ampliacion)
+% recomendar_no_vista/4 Recomendacion excluyendo vistas      (Ampliacion)
+% recomendar_todas_no_vistas/4  Lista sin vistas             (Ampliacion)
 % 
 
 % ----------------------------------------------------------------------------
@@ -168,4 +171,28 @@ recomendar(Genero, DuracionMax, ValoracionMin, Titulo) :-
 recomendar_todas(Genero, DuracionMax, ValoracionMin, Lista) :-
     findall(Titulo,
             recomendar(Genero, DuracionMax, ValoracionMin, Titulo),
+            Lista).
+
+% ----------------------------------------------------------------------------
+% Preferencias del usuario (ampliacion)
+% ----------------------------------------------------------------------------
+
+% pelicula_vista(Titulo).
+% Hechos de ejemplo: peliculas que el usuario ya vio.
+pelicula_vista('Inception').
+pelicula_vista('The Matrix').
+
+% recomendar_no_vista(+Genero, +DuracionMax, +ValoracionMin, ?Titulo)
+% Recomienda peliculas que cumplan los criterios y que no esten vistas.
+% Importante: \+ se aplica despues de recomendar/4, cuando Titulo ya esta ligado.
+recomendar_no_vista(Genero, DuracionMax, ValoracionMin, Titulo) :-
+    recomendar(Genero, DuracionMax, ValoracionMin, Titulo),
+    \+ pelicula_vista(Titulo).
+
+% recomendar_todas_no_vistas(+Genero, +DuracionMax, +ValoracionMin, -Lista)
+% Devuelve en una lista las recomendaciones no vistas.
+% Si no hay soluciones, Lista = [].
+recomendar_todas_no_vistas(Genero, DuracionMax, ValoracionMin, Lista) :-
+    findall(Titulo,
+            recomendar_no_vista(Genero, DuracionMax, ValoracionMin, Titulo),
             Lista).
