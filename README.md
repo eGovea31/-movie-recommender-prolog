@@ -2,157 +2,200 @@
 
 ## 1. Información general
 
-- **Nombre:** Sistema Recomendador de Películas.
-- **Asignatura:** Programación Declarativa.
-- **Lenguaje:** Prolog (SWI-Prolog).
-- **Entorno de desarrollo:** Visual Studio Code.
-- **Modalidad:** Proyecto individual.
-- **Interfaz:** Consola.
-- **Estado:** MVP implementado y probado; en documentación final y posible ampliación.
+- **Nombre:** Sistema Recomendador de Películas
+- **Asignatura:** Programación Declarativa
+- **Lenguaje:** Prolog (SWI-Prolog)
+- **Entorno:** Visual Studio Code
+- **Modalidad:** Proyecto individual
+- **Interfaz:** Consola
+- **Estado:** Implementado y probado (MVP + ampliación)
 
-## 2. Descripción del proyecto
+## 2. ¿De qué trata el proyecto?
 
-El proyecto consiste en desarrollar un sistema recomendador de películas que permita consultar un catálogo y obtener recomendaciones a partir de las preferencias y condiciones indicadas por el usuario.
+Este proyecto es un recomendador de películas hecho en Prolog. La idea es tener un catálogo de películas y, a partir de reglas lógicas, poder consultar ese catálogo y pedir recomendaciones según lo que uno busca.
 
-El sistema utilizará una base de conocimiento formada por hechos y reglas lógicas. A partir de esa información, Prolog podrá responder consultas y deducir qué películas cumplen los criterios solicitados.
+No es un sistema de inteligencia artificial con aprendizaje automático. Funciona con una base de conocimiento (hechos) y reglas: Prolog revisa los datos y devuelve las películas que cumplen las condiciones.
 
-No se pretende desarrollar un sistema de inteligencia artificial basado en aprendizaje automático, sino un recomendador basado en conocimiento y reglas lógicas.
+## 3. Objetivo
 
-## 3. Objetivo general
+Aplicar los contenidos de Programación Declarativa para construir un recomendador de películas en consola, usando hechos, reglas, consultas, comparaciones, backtracking, listas y `findall/3`.
 
-Diseñar e implementar un sistema recomendador de películas utilizando los principios de la programación lógica y las herramientas estudiadas en la asignatura Programación Declarativa.
+## 4. ¿Cómo está modelado?
 
-## 4. Objetivos específicos
+La base de conocimiento está en `src/recomendador.pl` y se organizó así:
 
-- Representar un catálogo de películas mediante hechos de Prolog.
-- Modelar características como nombre, género, duración y valoración.
-- Crear reglas para consultar y recomendar películas.
-- Permitir búsquedas según diferentes preferencias.
-- Combinar varios criterios para obtener recomendaciones.
-- Utilizar consultas que permitan recuperar múltiples soluciones.
-- Probar el funcionamiento del sistema y documentar sus resultados.
+### Hechos principales (catálogo)
+- `pelicula(Titulo, Genero, DuracionMin, Valoracion).`
+  - Ejemplo: `pelicula('Inception', ciencia_ficcion, 148, 8.8).`
+  - El catálogo tiene 18 películas.
 
-## 5. Funcionalidades implementadas
+### Hechos de la ampliación (relaciones separadas)
+En vez de cambiar `pelicula/4` por un predicado más grande (por ejemplo `pelicula/6`), se agregaron relaciones aparte:
 
-1. Consultar todas las películas disponibles.
+- `anio_estreno(Titulo, Anio).` — año de estreno.
+- `disponible_en(Titulo, Plataforma).` — plataforma donde está disponible.
+- `pelicula_vista(Titulo).` — películas que el usuario ya vio (ejemplos).
+
+**¿Por qué así?** Porque una misma película puede estar en más de una plataforma. Si se repitiera todo en `pelicula/6`, habría que duplicar título, género, duración y valoración. Con hechos separados se evita eso y las reglas del MVP siguen funcionando igual.
+
+## 5. Funcionalidades
+
+1. Consultar todas las películas del catálogo.
 2. Buscar películas por género.
-3. Buscar películas según su duración máxima.
-4. Buscar películas según una valoración mínima.
-5. Recomendar películas combinando varios criterios.
-6. Mostrar todas las películas que cumplen las condiciones de una consulta.
+3. Buscar películas por duración máxima.
+4. Buscar películas por valoración mínima.
+5. Recomendar películas combinando varios criterios (género + duración + valoración).
+6. Obtener todas las recomendaciones en una lista con `findall/3`.
+7. Buscar películas estrenadas desde un año mínimo.
+8. Buscar películas por plataforma.
+9. Excluir películas ya vistas usando negación como fracaso (`\+`).
 
-Todas las funcionalidades del MVP están implementadas y verificadas en `docs/pruebas.md`. Las ampliaciones se valorarán con la profesora.
+## 6. Reglas y predicados
 
-## 6. Tecnologías y herramientas
+| Predicado | Qué hace |
+|---|---|
+| `pelicula/4` | Hechos del catálogo (título, género, duración, valoración). |
+| `anio_estreno/2` | Año de estreno de cada película. |
+| `disponible_en/2` | Plataforma donde está disponible una película. |
+| `por_genero/2` | Filtra por género. |
+| `por_duracion_max/2` | Filtra por duración máxima (en minutos). |
+| `por_valoracion_min/2` | Filtra por valoración mínima. |
+| `estrenada_desde/2` | Filtra películas desde un año en adelante. |
+| `por_plataforma/2` | Filtra por plataforma. |
+| `recomendar/4` | Combina género, duración máxima y valoración mínima. |
+| `recomendar_todas/4` | Devuelve todas las recomendaciones en una lista. |
+| `pelicula_vista/1` | Hechos de ejemplo: películas ya vistas por el usuario. |
+| `recomendar_no_vista/4` | Recomienda, pero excluye las ya vistas. |
+| `recomendar_todas_no_vistas/4` | Lo mismo que el anterior, pero en lista. |
 
-- SWI-Prolog 11.0.0: ejecución del programa.
-- Visual Studio Code: edición del código.
-- Git: control de versiones.
-- GitHub: almacenamiento remoto y seguimiento del proyecto.
+## 7. Cómo ejecutar el proyecto
 
-## 7. Organización conceptual
+### Requisito
+- SWI-Prolog 11.0.0 instalado. En mi caso está en:
+  `C:\Program Files\swipl\bin\swipl.exe`
 
-La solución tiene dos componentes principales:
-
-- **Base de conocimiento:** contendrá los hechos que describen las películas.
-- **Reglas de recomendación:** contendrán las relaciones lógicas que permitirán consultar y seleccionar películas según los criterios del usuario.
-
-La interacción se realiza mediante consultas en la consola de Prolog.
-
-## 8. Contenidos de la asignatura que se aplicarán
-
-Se estudiarán y utilizarán, según las necesidades del proyecto:
-
-- Hechos, reglas y consultas.
-- Variables y unificación.
-- Resolución y backtracking.
-- Listas y recursividad.
-- Predicados y reglas compuestas.
-- Aritmética y comparaciones.
-- Negación como fracaso, si resulta necesaria.
-- `findall/3` para recolectar soluciones.
-
-## 9. Plan de desarrollo
-
-### Fase 1. Planificación y preparación
-- Definir el problema y los objetivos.
-- Delimitar el alcance.
-- Preparar el entorno de desarrollo.
-- Crear el repositorio y la documentación inicial.
-
-### Fase 2. Diseño de la base de conocimiento
-- Definir la representación de las películas.
-- Determinar los atributos.
-- Introducir los primeros hechos.
-
-### Fase 3. Implementación de consultas y reglas
-- Consultar el catálogo.
-- Buscar por género.
-- Buscar por duración.
-- Buscar por valoración.
-- Combinar criterios.
-
-### Fase 4. Implementación del recomendador
-- Construir la regla principal de recomendación.
-- Recuperar todas las soluciones.
-- Verificar los resultados.
-
-### Fase 5. Pruebas y documentación
-- Diseñar casos de prueba.
-- Corregir errores.
-- Documentar el funcionamiento.
-- Preparar la presentación y defensa del proyecto.
-
-## 10. Límites del proyecto
-
-Para mantener un alcance adecuado al tiempo disponible, inicialmente no se desarrollarán:
-
-- Interfaz gráfica o aplicación web.
-- Backend o API.
-- Base de datos relacional externa.
-- Sistemas de aprendizaje automático.
-- Integraciones con servicios externos.
-
-## 11. Criterio de finalización
-
-El proyecto se considerará funcional cuando permita consultar el catálogo y generar recomendaciones correctas a partir de los criterios establecidos, con código probado y documentación suficiente para explicar y defender su funcionamiento.
-
-## 12. Consideraciones académicas pendientes
-
-Se debe confirmar con el profesor si el proyecto final puede desarrollarse exclusivamente en Prolog o si es necesario incorporar contenidos de Haskell, dado que ambos lenguajes forman parte del curso.
-
-## 13. Cómo ejecutar
-
-SWI-Prolog 11.0.0 está instalado en `C:\Program Files\swipl\bin\swipl.exe`. Esa carpeta no está en el PATH, por eso se usa la ruta completa.
-
-Desde la carpeta del proyecto, se abre la consola de SWI-Prolog:
+### Abrir SWI-Prolog
+Desde la carpeta del proyecto, en la terminal de VS Code (PowerShell):
 
 ```powershell
 & 'C:\Program Files\swipl\bin\swipl.exe'
 ```
 
-Dentro de la consola se carga el programa:
+### Cargar el programa
+Dentro de la consola de Prolog (`?-`):
 
 ```prolog
-?- consult('src/recomendador.pl').
+consult('src/recomendador.pl').
 ```
 
-También se puede cargar y salir en un solo comando, útil para comprobar que no hay errores de carga:
+Si carga bien, responde `true.`
 
+### Salir
+```prolog
+halt.
+```
+
+### Comprobación rápida (sin quedarse en la consola)
 ```powershell
 & 'C:\Program Files\swipl\bin\swipl.exe' -g "consult('src/recomendador.pl'), halt."
 ```
 
-Una vez cargado el programa, se pueden ejecutar estas consultas:
+## 8. Ejemplos de consultas
 
+> Nota: si una consulta tiene varias respuestas, Prolog puede mostrar una y esperar.  
+> Pulsa `;` para ver la siguiente o `.` para parar.
+
+### Consultar el catálogo
 ```prolog
-?- pelicula(T, G, D, V).
-?- por_genero(comedia, T).
-?- por_duracion_max(100, T).
-?- por_valoracion_min(8.0, T).
-?- recomendar(accion, 160, 8.0, T).
-?- recomendar_todas(comedia, 120, 8.0, L).
-?- recomendar_todas(terror, 90, 9.0, L).   % devuelve L = [].
+pelicula(Titulo, Genero, Duracion, Valoracion).
 ```
 
-Los resultados esperados de cada consulta están documentados en `docs/pruebas.md`.
+### Ver una película concreta
+```prolog
+pelicula('Inception', Genero, Duracion, Valoracion).
+```
+
+### Buscar por género
+```prolog
+por_genero(accion, Titulo).
+```
+
+### Buscar por duración máxima
+```prolog
+por_duracion_max(100, Titulo).
+```
+
+### Buscar por valoración mínima
+```prolog
+por_valoracion_min(8.0, Titulo).
+```
+
+### Recomendar combinando criterios
+```prolog
+recomendar(accion, 160, 8.0, Titulo).
+```
+
+### Obtener todas las recomendaciones en una lista
+```prolog
+recomendar_todas(comedia, 120, 8.0, Lista).
+```
+
+### Caso sin resultados
+```prolog
+recomendar(terror, 90, 9.0, Titulo).        % false (no hay coincidencias)
+recomendar_todas(terror, 90, 9.0, Lista).   % Lista = []
+```
+
+### Buscar por año de estreno (desde un año)
+```prolog
+estrenada_desde(2015, Titulo).
+```
+
+### Buscar por plataforma
+```prolog
+por_plataforma(netflix, Titulo).
+```
+
+### Ver plataformas de una película
+```prolog
+disponible_en('Inception', Plataforma).
+```
+
+### Recomendar sin incluir películas ya vistas
+```prolog
+recomendar_no_vista(ciencia_ficcion, 200, 8.0, Titulo).
+recomendar_todas_no_vistas(ciencia_ficcion, 200, 8.0, Lista).
+```
+En el ejemplo del proyecto, `Inception` y `The Matrix` están marcadas como vistas, así que la recomendación devuelve `Interstellar`.
+
+## 9. Pruebas
+
+Las pruebas realizadas (consultas y resultados obtenidos) están en:
+
+- `docs/pruebas.md`
+
+Ahí se incluyen casos del MVP y de la ampliación (año, plataforma, varias plataformas por película y exclusión de películas vistas).
+
+## 10. Estructura del proyecto
+
+```text
+.
+├── README.md
+├── docs/
+│   └── pruebas.md
+└── src/
+    └── recomendador.pl
+```
+
+## 11. Límites del proyecto
+
+Para mantener el proyecto dentro del alcance de la asignatura, no se incluyó:
+
+- Interfaz gráfica o web
+- Base de datos externa
+- Aprendizaje automático
+- Menú interactivo por consola
+
+## 12. Conclusión
+
+El proyecto cumple el objetivo propuesto: permite consultar un catálogo de películas y generar recomendaciones a partir de reglas lógicas en Prolog. Además, la ampliación permite filtrar por año/plataforma y tener en cuenta películas ya vistas por el usuario.
