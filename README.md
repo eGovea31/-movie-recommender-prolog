@@ -38,6 +38,8 @@ En vez de cambiar `pelicula/4` por un predicado más grande (por ejemplo `pelicu
 
 **¿Por qué así?** Porque una misma película puede estar en más de una plataforma. Si se repitiera todo en `pelicula/6`, habría que duplicar título, género, duración y valoración. Con hechos separados se evita eso y las reglas del MVP siguen funcionando igual.
 
+> Nota: los datos de disponibilidad en plataformas son de ejemplo para el proyecto y no representan la disponibilidad real o actual en cada país.
+
 ## 5. Funcionalidades
 
 1. Consultar todas las películas del catálogo.
@@ -71,15 +73,24 @@ En vez de cambiar `pelicula/4` por un predicado más grande (por ejemplo `pelicu
 ## 7. Cómo ejecutar el proyecto
 
 ### Requisito
-- SWI-Prolog 11.0.0 instalado. En mi caso está en:
-  `C:\Program Files\swipl\bin\swipl.exe`
+- Tener instalado SWI-Prolog (el proyecto se probó con la versión 11.0.0).
 
 ### Abrir SWI-Prolog
-Desde la carpeta del proyecto, en la terminal de VS Code (PowerShell):
+Desde la carpeta del proyecto, abre la terminal de VS Code (PowerShell).
+
+Si `swipl` está en el PATH, basta con:
+
+```powershell
+swipl
+```
+
+En mi caso lo tengo instalado en esta ruta, por eso uso:
 
 ```powershell
 & 'C:\Program Files\swipl\bin\swipl.exe'
 ```
+
+(Si lo tienes en otra carpeta, ajusta la ruta).
 
 ### Cargar el programa
 Dentro de la consola de Prolog (`?-`):

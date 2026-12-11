@@ -20,7 +20,7 @@
 | 2 | Consultar película concreta | `pelicula('Inception', G, D, V).` | `G = ciencia_ficcion, D = 148, V = 8.8` | `G = ciencia_ficcion, D = 148, V = 8.8` | OK |
 | 3 | Filtrar por género | `findall(T, por_genero(accion, T), L).` | 3 películas de acción | `L = ['Gladiator','The Dark Knight','Mission: Impossible - Fallout']` | OK |
 | 4 | Filtrar por duración máxima | `findall(T, por_duracion_max(100, T), L).` | Películas con duración <= 100 | `L = ['The Grand Budapest Hotel','Toy Story','Up']` | OK |
-| 5 | Filtrar por valoración mínima | `findall(T, por_valoracion_min(8.0, T), L).` | 14 películas con valoración >= 8.0 | `N = 14, L = ['Gladiator','The Dark Knight','Mission: Impossible - Fallout','The Grand Budapest Hotel','Groundhog Day','The Shawshank Redemption','Forrest Gump','The Pianist','Inception','Interstellar','The Matrix','Toy Story','Spider-Man: Into the Spider-Verse','Up']` | OK |
+| 5 | Filtrar por valoración mínima | `findall(T, por_valoracion_min(8.0, T), L), length(L, N).` | 14 películas con valoración >= 8.0 | `N = 14, L = ['Gladiator','The Dark Knight','Mission: Impossible - Fallout','The Grand Budapest Hotel','Groundhog Day','The Shawshank Redemption','Forrest Gump','The Pianist','Inception','Interstellar','The Matrix','Toy Story','Spider-Man: Into the Spider-Verse','Up']` | OK |
 | 6 | Recomendación combinada | `findall(T, recomendar(accion,160,8.0,T), L).` | Películas de acción, <=160 min, >=8.0 | `L = ['Gladiator','The Dark Knight','Mission: Impossible - Fallout']` | OK |
 | 7 | Todas las recomendaciones en lista | `recomendar_todas(comedia,120,8.0,L).` | Lista con comedias que cumplen criterios | `L = ['The Grand Budapest Hotel','Groundhog Day']` | OK |
 | 8 | Sin resultados con `recomendar/4` | `recomendar(terror,90,9.0,T).` | Falla (no hay soluciones) | `false` | OK |
@@ -31,7 +31,7 @@
 | # | Objetivo | Consulta | Resultado esperado | Resultado obtenido | Estado |
 |---|---|---|---|---|---|
 | 10 | Filtrar por año mínimo | `findall(T, estrenada_desde(2015, T), L).` | Películas estrenadas desde 2015 | `L = ['Mission: Impossible - Fallout','Spider-Man: Into the Spider-Verse','Hereditary','Get Out']` | OK |
-| 11 | Filtrar por plataforma | `findall(T, por_plataforma(netflix, T), L).` | Películas disponibles en Netflix | `N = 9, L = ['The Grand Budapest Hotel','Superbad','Groundhog Day','The Shawshank Redemption','Forrest Gump','Inception','Spider-Man: Into the Spider-Verse','The Conjuring','Get Out']` | OK |
+| 11 | Filtrar por plataforma | `findall(T, por_plataforma(netflix, T), L), length(L, N).` | Películas disponibles en Netflix | `N = 9, L = ['The Grand Budapest Hotel','Superbad','Groundhog Day','The Shawshank Redemption','Forrest Gump','Inception','Spider-Man: Into the Spider-Verse','The Conjuring','Get Out']` | OK |
 | 12 | Película en varias plataformas | `findall(P, disponible_en('Inception', P), L).` | Inception aparece en más de una plataforma | `L = [netflix,hbo_max]` | OK |
 | 13 | Recomendar excluyendo vistas | `recomendar_todas_no_vistas(ciencia_ficcion,200,8.0,L).` | Recomienda ciencia ficción sin incluir las vistas | `L = ['Interstellar']` | OK |
 | 14 | Consulta individual excluyendo vistas | `recomendar_no_vista(ciencia_ficcion,200,8.0,T).` | Devuelve una recomendación no vista | `T = 'Interstellar'` | OK |

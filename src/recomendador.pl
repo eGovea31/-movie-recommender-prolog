@@ -10,8 +10,8 @@
 %   DuracionMin  : entero (minutos)
 %   Valoracion   : numero decimal entre 0 y 10
 %
-% Predicados previstos (se implementan progresivamente)
-% ------------------------------------------------------ ---------------
+% Predicados implementados
+% ----------------------------------------------------------------------------
 % pelicula/4            Hechos del catalogo                 (Hito 1)
 % por_genero/2          Filtro por genero                    (Hito 2)
 % por_duracion_max/2    Filtro por duracion maxima           (Hito 2)
